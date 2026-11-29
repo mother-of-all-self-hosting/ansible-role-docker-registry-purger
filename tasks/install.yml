@@ -97,5 +97,7 @@
         or docker_registry_purger_bin_files_result.changed | default(false)
         or docker_registry_purger_container_image_pull_result_ansible_module.changed | default(false)
         or docker_registry_purger_container_image_pull_result_command.changed | default(false)
+        or docker_registry_purger_network_creation_result_ansible_module.changed | default(false)
+        or docker_registry_purger_network_creation_result_command.changed | default(false)
         or docker_registry_purger_systemd_service_result.changed | default(false)
       }}
