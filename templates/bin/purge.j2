@@ -17,7 +17,7 @@ if [ -t 1 ]; then
     docker_run_flags='-it'
 fi
 
-{{ devture_systemd_docker_base_host_command_docker }} run \
+container_id=$({{ devture_systemd_docker_base_host_command_docker }} create \
 $docker_run_flags \
 --rm \
 --network={{ docker_registry_purger_container_network }} \
@@ -25,4 +25,12 @@ $docker_run_flags \
 {% for arg in docker_registry_purger_container_extra_arguments %}
 {{ arg }} \
 {% endfor %}
-{{ docker_registry_purger_container_image }}
+{{ docker_registry_purger_container_image }}) || exit 1
+
+{% if docker_registry_purger_container_network != 'host' %}
+{% for network in docker_registry_purger_container_additional_networks %}
+{{ devture_systemd_docker_base_host_command_docker }} network connect {{ network }} "$container_id"
+{% endfor %}
+{% endif %}
+
+{{ devture_systemd_docker_base_host_command_docker }} start --attach "$container_id"
