@@ -30,6 +30,12 @@ To run a Docker Registry Purger instance it is necessary to prepare a container 
 
 If you are looking for an Ansible role for Distribution Registry, you can check out [ansible-role-docker-registry](https://github.com/mother-of-all-self-hosting/ansible-role-docker-registry) maintained by the [Mother-of-All-Self-Hosting (MASH)](https://github.com/mother-of-all-self-hosting) team.
 
+The registry needs to allow deleting images. Distribution Registry does not by default, in which case the purger removes nothing. If you use the role above, enable it by adding the following configuration to your `vars.yml` file:
+
+```yaml
+docker_registry_storage_delete_enabled: true
+```
+
 ## Adjusting the playbook configuration
 
 To enable Docker Registry Purger with this role, add the following configuration to your `vars.yml` file.
@@ -59,6 +65,16 @@ It is also necessary to set a URL to a container registry instance by adding the
 ```yaml
 docker_registry_purger_registry_url: "https://registry.example.com"
 ```
+
+### Set the number of tags to keep (optional)
+
+By default the service removes all but the 3 newest tags of each image. To keep a different number, add the following configuration to your `vars.yml` file (adapt to your needs):
+
+```yaml
+docker_registry_purger_nof_tags_to_keep: 3
+```
+
+To see what would be removed without removing anything, set `docker_registry_purger_dry_run: true`.
 
 ### Configuring the schedule (optional)
 
